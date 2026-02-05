@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תיאטרון בת אנוש | Batenosh Theater</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Inter:wght@300;400;600&display=swap');
+        
+        :root { scroll-behavior: smooth; }
+        body { font-family: 'Assistant', sans-serif; transition: all 0.3s ease; }
+        [dir="ltr"] body { font-family: 'Inter', sans-serif; }
+        
+        .nav-glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 leading-relaxed">
+
+    <nav class="fixed top-0 w-full z-50 nav-glass border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 id="nav-logo" class="text-xl font-bold tracking-widest uppercase">תיאטרון בת אנוש</h1>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-medium uppercase tracking-wider">
+                    <a href="#about" id="nav-about" class="hover:text-amber-700 transition">אודות</a>
+                    <a href="#gallery" id="nav-gallery" class="hover:text-amber-700 transition">הצגות</a>
+                    <a href="#contact" id="nav-contact" class="hover:text-amber-700 transition">צור קשר</a>
+                </div>
+                <button onclick="toggleLang()" id="lang-btn" class="px-4 py-1.5 border border-stone-900 rounded-full hover:bg-stone-900 hover:text-white transition-all text-sm font-bold">
+                    English
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-stone-900">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1503095396549-807a8bc3667c?auto=format&fit=crop&q=80&w=2000" 
+                 class="w-full h-full object-cover opacity-40" alt="Theater Background">
+        </div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h2 id="hero-title" class="text-6xl md:text-9xl font-bold mb-6 tracking-tight">בת אנוש</h2>
+            <p id="hero-sub" class="text-lg md:text-2xl font-light max-w-2xl mx-auto opacity-90">מרחב ליצירה ישראלית מקורית, תיאטרון ויזואלי וחוויות חושיות לכל הגילאים.</p>
+            <a href="#gallery" id="hero-btn" class="inline-block mt-10 px-8 py-3 bg-white text-stone-900 font-bold rounded-sm hover:bg-amber-50 transition">גלה את ההצגות</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-amber-700 font-bold tracking-[0.2em] uppercase text-sm block mb-4">מאז 2004</span>
+            <h3 id="about-title" class="text-4xl md:text-5xl font-light mb-8">הסיפור שלנו</h3>
+            <p id="about-text" class="text-xl text-stone-600 leading-relaxed font-light">
+                תיאטרון בת אנוש הוקם מתוך תשוקה לשלב בין שפת הבמה הקלאסית לבין אלמנטים מודרניים של תיאטרון חפצים, בובות ומופעי חוצות. 
+                אנחנו יוצרים עולמות קסומים שמרתקים ילדים ומבוגרים כאחד.
+            </p>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 px-6 bg-stone-100">
+        <div class="max-w-6xl mx-auto">
+            <h3 id="gallery-title" class="text-4xl font-light mb-16 text-center">הצגות נבחרות</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="group hover-lift bg-white overflow-hidden rounded-sm">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h4 id="s1-t" class="text-2xl font-bold mb-3">בועות קסמים</h4>
+                        <p id="s1-d" class="text-stone-500 text-sm mb-6">חוויה ויזואלית מרהיבה המשלבת את אמנות בועות הסבון עם סיפור אגדה מרגש.</p>
+                    </div>
+                </div>
+                <div class="group hover-lift bg-white overflow-hidden rounded-sm">
+                    <div class="h-80 overflow-hidden text-center flex items-center justify-center bg-stone-200 text-stone-400 font-bold uppercase tracking-widest">
+                         Nomophobia Photo
+                    </div>
+                    <div class="p-8">
+                        <h4 id="s2-t" class="text-2xl font-bold mb-3">נומופוביה</h4>
+                        <p id="s2-d" class="text-stone-500 text-sm mb-6">חקירה תיאטרלית של הקשר האנושי בעידן הדיגיטלי והתלות במסכים.</p>
+                    </div>
+                </div>
+                <div class="group hover-lift bg-white overflow-hidden rounded-sm">
+                    <div class="h-80 overflow-hidden text-center flex items-center justify-center bg-stone-200 text-stone-400 font-bold uppercase tracking-widest">
+                        Bubble Kingdom Photo
+                    </div>
+                    <div class="p-8">
+                        <h4 id="s3-t" class="text-2xl font-bold mb-3">ממלכת הבועות</h4>
+                        <p id="s3-d" class="text-stone-500 text-sm mb-6">מסע הרפתקאות בממלכה שבה הכל אפשרי, עם אפקטים מיוחדים של בועות ענק.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 bg-stone-900 text-white">
+        <div class="max-w-2xl mx-auto text-center">
+            <h3 id="contact-title" class="text-4xl font-light mb-12">צרו קשר</h3>
+            <form action="https://formspree.io/f/your-id" method="POST" class="space-y-4">
+                <input type="text" name="name" id="f-name" placeholder="שם מלא" class="w-full p-4 bg-stone-800 border border-stone-700 focus:border-amber-500 outline-none transition">
+                <input type="email" name="email" id="f-email" placeholder="אימייל" class="w-full p-4 bg-stone-800 border border-stone-700 focus:border-amber-500 outline-none transition">
+                <textarea name="message" id="f-msg" rows="4" placeholder="הודעה" class="w-full p-4 bg-stone-800 border border-stone-700 focus:border-amber-500 outline-none transition"></textarea>
+                <button type="submit" id="f-btn" class="w-full py-4 bg-amber-700 hover:bg-amber-600 font-bold uppercase tracking-widest transition">שלח הודעה</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-stone-200 text-center text-stone-400 text-sm">
+        <p>© <span id="year"></span> Bat Enosh Theater | תיאטרון בת אנוש</p>
+    </footer>
+
+    <script>
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        const content = {
+            he: {
+                navLogo: "תיאטרון בת אנוש", navAb: "אודות", navGal: "הצגות", navCon: "צור קשר", lang: "English",
+                heroT: "בת אנוש", heroS: "מרחב ליצירה ישראלית מקורית, תיאטרון ויזואלי וחוויות חושיות לכל הגילאים.", heroB: "גלה את ההצגות",
+                abT: "הסיפור שלנו", abX: "תיאטרון בת אנוש הוקם מתוך תשוקה לשלב בין שפת הבמה הקלאסית לבין אלמנטים מודרניים...",
+                galT: "הצגות נבחרות", s1t: "בועות קסמים", s1d: "חוויה ויזואלית מרהיבה המשלבת אמנות בועות סבון עם אגדה.",
+                s2t: "נומופוביה", s2d: "חקירה תיאטרלית של הקשר האנושי בעידן הדיגיטלי.",
+                s3t: "ממלכת הבועות", s3d: "מסע הרפתקאות בממלכה שבה הכל אפשרי.",
+                conT: "צרו קשר", fN: "שם מלא", fE: "אימייל", fM: "הודעה", fB: "שלח הודעה"
+            },
+            en: {
+                navLogo: "Batenosh Theater", navAb: "About", navGal: "Shows", navCon: "Contact", lang: "עברית",
+                heroT: "Bat Enosh", heroS: "A space for original Israeli creation, visual theater, and sensory experiences for all ages.", heroB: "Explore Shows",
+                abT: "Our Story", abX: "Bat Enosh Theater was founded with a passion for blending classical stage language with modern object theater, puppetry, and street performances.",
+                galT: "Featured Productions", s1t: "Magic Bubbles", s1d: "A spectacular visual experience combining bubble art with a touching fairy tale.",
+                s2t: "Nomophobia", s2d: "A theatrical exploration of human connection and screen dependency in the digital age.",
+                s3t: "Bubble Kingdom", s3d: "An adventurous journey into a kingdom where anything is possible with giant bubbles.",
+                conT: "Contact Us", fN: "Full Name", fE: "Email", fM: "Message", fB: "Send Message"
+            }
+        };
+
+        function toggleLang() {
+            const html = document.getElementById('main-html');
+            const cur = html.getAttribute('dir') === 'rtl' ? 'en' : 'he';
+            html.setAttribute('dir', cur === 'he' ? 'rtl' : 'ltr');
+            
+            document.getElementById('nav-logo').innerText = content[cur].navLogo;
+            document.getElementById('nav-about').innerText = content[cur].navAb;
+            document.getElementById('nav-gallery').innerText = content[cur].navGal;
+            document.getElementById('nav-contact').innerText = content[cur].navCon;
+            document.getElementById('lang-btn').innerText = content[cur].lang;
+            document.getElementById('hero-title').innerText = content[cur].heroT;
+            document.getElementById('hero-sub').innerText = content[cur].heroS;
+            document.getElementById('hero-btn').innerText = content[cur].heroB;
+            document.getElementById('about-title').innerText = content[cur].abT;
+            document.getElementById('about-text').innerText = content[cur].abX;
+            document.getElementById('gallery-title').innerText = content[cur].galT;
+            document.getElementById('s1-t').innerText = content[cur].s1t;
+            document.getElementById('s1-d').innerText = content[cur].s1d;
+            document.getElementById('s2-t').innerText = content[cur].s2t;
+            document.getElementById('s2-d').innerText = content[cur].s2d;
+            document.getElementById('s3-t').innerText = content[cur].s3t;
+            document.getElementById('s3-d').innerText = content[cur].s3d;
+            document.getElementById('contact-title').innerText = content[cur].conT;
+            document.getElementById('f-name').placeholder = content[cur].fN;
+            document.getElementById('f-email').placeholder = content[cur].fE;
+            document.getElementById('f-msg').placeholder = content[cur].fM;
+            document.getElementById('f-btn').innerText = content[cur].fB;
+        }
+    </script>
+</body>
+</html>
